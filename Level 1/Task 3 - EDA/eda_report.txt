@@ -1,0 +1,41 @@
+EXPLORATORY DATA ANALYSIS REPORT - BOOKS DATASET
+==================================================
+
+Dataset Information:
+- Total books: 1000
+- Features: 5
+- Columns: ['Title', 'Price', 'Rating', 'Availability', 'In_Stock']
+
+Summary Statistics:
+         Price   Rating  In_Stock
+count  1000.00  1000.00    1000.0
+mean     35.07     2.92       1.0
+std      14.45     1.43       0.0
+min      10.00     1.00       1.0
+25%      22.11     2.00       1.0
+50%      35.98     3.00       1.0
+75%      47.46     4.00       1.0
+max      59.99     5.00       1.0
+
+Correlation Matrix:
+          Price  Rating  In_Stock
+Price     1.000   0.028       NaN
+Rating    0.028   1.000       NaN
+In_Stock    NaN     NaN       NaN
+
+Key Insights:
+- 1. Dataset contains 1000 books with 5 features
+- 2. Price range: £10.00 to £59.99 (Mean: £35.07)
+- 3. Most common rating: 1 stars
+- 4. Books in stock: 1000 (100.0%)
+- 5. No strong correlations found between numeric features
+
+
+DATA QUALITY CHECK:
+------------------------------
+Total rows: 1000
+Title: 0 null values (0.0%)
+Price: 0 null values (0.0%)
+Rating: 0 null values (0.0%)
+Availability: 0 null values (0.0%)
+In_Stock: 0 null values (0.0%)
