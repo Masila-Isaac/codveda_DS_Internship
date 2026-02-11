@@ -1,0 +1,40 @@
+
+TIME SERIES ANALYSIS - CUSTOMER CHURN FORECASTING
+================================================
+
+DATASET INFORMATION:
+-------------------
+Training samples: 2666
+Test samples: 667
+Time periods analyzed: 20
+
+TIME SERIES DECOMPOSITION:
+------------------------
+- Trend: Churn rate decreases over time
+- Seasonality: Detected
+- Residuals: Random variations around the trend
+
+SMOOTHING TECHNIQUES:
+--------------------
+- Moving Average: Reduces short-term fluctuations
+- Exponential Smoothing: Weights recent observations more heavily
+
+ARIMA FORECASTING:
+-----------------
+Best Model: ARIMA(1, 0, 0)
+RMSE on test: 0.1467
+Forecast horizon: 10 periods
+
+KEY INSIGHTS:
+------------
+1. Churn rate varies significantly with account age
+2. Newer customers are more likely to churn
+3. Time series models can predict churn trends with reasonable accuracy
+4. Recommended: Monitor churn rate every 2-3 time periods for early warning
+
+FILES GENERATED:
+---------------
+1. time_series_decomposition.png - Trend, seasonality, residuals
+2. moving_average_smoothing.png - MA and Exponential Smoothing
+3. arima_forecast.png - ARIMA model predictions
+4. churn_by_account_age.png - Churn distribution analysis
