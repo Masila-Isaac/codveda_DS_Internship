@@ -23,49 +23,42 @@ from tqdm import tqdm
 import warnings
 warnings.filterwarnings('ignore')
 
-print("=" * 70)
-print("🧠 NEURAL NETWORKS - MNIST HANDWRITTEN DIGIT CLASSIFICATION")
-print("=" * 70)
 
-# -----------------------------------------------------
-# PART 2: LOAD AND EXPLORE THE MNIST DATASET
-# -----------------------------------------------------
-print("\n" + "-" * 70)
-print("📂 LOADING THE MNIST DATASET")
+print("🧠 NEURAL NETWORKS - MNIST HANDWRITTEN DIGIT CLASSIFICATION")
+print("-" * 70)
+
+
+print(" LOADING THE MNIST DATASET")
 print("-" * 70)
 
 # MNIST comes built into Keras - no need to download separate files!
 # 60,000 training images, 10,000 test images
 (X_train, y_train), (X_test, y_test) = mnist.load_data()
 
-print(f"\n✅ Training data shape: {X_train.shape}")
+print(f"\n -  Training data shape: {X_train.shape}")
 print(f"   - Images: {X_train.shape[0]}")
 print(f"   - Dimensions: {X_train.shape[1]} x {X_train.shape[2]} pixels")
 print(f"   - Data type: {X_train.dtype}")
 
-print(f"\n✅ Test data shape: {X_test.shape}")
+print(f"\n - Test data shape: {X_test.shape}")
 print(f"   - Images: {X_test.shape[0]}")
 print(f"   - Dimensions: {X_test.shape[1]} x {X_test.shape[2]} pixels")
 
-print(f"\n✅ Training labels shape: {y_train.shape}")
-print(f"✅ Test labels shape: {y_test.shape}")
+print(f"\n Training labels shape: {y_train.shape}")
+print(f" Test labels shape: {y_test.shape}")
 
 # Check the unique digits in our dataset
 unique_digits = np.unique(y_train)
-print(f"\n🔢 Digits in dataset: {unique_digits}")
+print(f"\n Digits in dataset: {unique_digits}")
 
 # Count how many samples we have for each digit
 digit_counts = pd.Series(y_train).value_counts().sort_index()
-print(f"\n📊 Distribution of digits in training set:")
+print(f"\n Distribution of digits in training set:")
 for digit, count in digit_counts.items():
     percentage = (count / len(y_train)) * 100
     print(f"   Digit {digit}: {count} images ({percentage:.1f}%)")
 
-# -----------------------------------------------------
-# PART 3: VISUALIZE SAMPLE IMAGES
-# -----------------------------------------------------
-print("\n" + "-" * 70)
-print("🖼️ VISUALIZING SAMPLE DIGITS")
+print(" VISUALIZING SAMPLE DIGITS")
 print("-" * 70)
 
 # Let's look at the first 25 images in the training set
@@ -101,50 +94,43 @@ plt.ylabel('Frequency')
 plt.tight_layout()
 plt.savefig('pixel_distribution.png', dpi=150)
 plt.show()
-print("✅ Saved: pixel_distribution.png")
+print(" Saved: pixel_distribution.png")
 
-# -----------------------------------------------------
-# PART 4: PREPROCESS THE DATA
-# -----------------------------------------------------
-print("\n" + "-" * 70)
-print("🧹 PREPROCESSING THE DATA")
+
+print(" PREPROCESSING THE DATA")
 print("-" * 70)
 
-print("\n🔄 Step 1: Normalizing pixel values...")
+print("\n Step 1: Normalizing pixel values...")
 # Original pixel values: 0-255 (white to black)
 # Neural networks learn better with values between 0 and 1
 X_train_normalized = X_train.astype('float32') / 255.0
 X_test_normalized = X_test.astype('float32') / 255.0
-print(f"   ✅ Pixel range before: {X_train.min()} - {X_train.max()}")
+print(f"     Pixel range before: {X_train.min()} - {X_train.max()}")
 print(
-    f"   ✅ Pixel range after: {X_train_normalized.min()} - {X_train_normalized.max()}")
+    f"     Pixel range after: {X_train_normalized.min()} - {X_train_normalized.max()}")
 
-print("\n🔄 Step 2: Reshaping the images...")
+print("\n Step 2: Reshaping the images...")
 # Original shape: (samples, 28, 28) - 2D array for each image
 # We need: (samples, 784) - 1D array for each image (flattened)
 X_train_flattened = X_train_normalized.reshape(
     X_train_normalized.shape[0], 784)
 X_test_flattened = X_test_normalized.reshape(X_test_normalized.shape[0], 784)
-print(f"   ✅ Original shape: {X_train.shape}")
-print(f"   ✅ Flattened shape: {X_train_flattened.shape}")
+print(f"    Original shape: {X_train.shape}")
+print(f"    Flattened shape: {X_train_flattened.shape}")
 print(
-    f"   ✅ Each image is now a vector of {X_train_flattened.shape[1]} pixels")
+    f"    Each image is now a vector of {X_train_flattened.shape[1]} pixels")
 
-print("\n🔄 Step 3: One-hot encoding the labels...")
+print("\n Step 3: One-hot encoding the labels...")
 # Original labels: 0,1,2,3,4,5,6,7,8,9
 # One-hot encoded: [1,0,0,0,0,0,0,0,0,0] for digit 0
 #                  [0,1,0,0,0,0,0,0,0,0] for digit 1, etc.
 y_train_categorical = to_categorical(y_train, 10)
 y_test_categorical = to_categorical(y_test, 10)
-print(f"   ✅ Original label example: {y_train[0]}")
-print(f"   ✅ One-hot encoded example: {y_train_categorical[0]}")
-print(f"   ✅ New shape: {y_train_categorical.shape}")
+print(f"    Original label example: {y_train[0]}")
+print(f"    One-hot encoded example: {y_train_categorical[0]}")
+print(f"    New shape: {y_train_categorical.shape}")
 
-# -----------------------------------------------------
-# PART 5: BUILD THE NEURAL NETWORK
-# -----------------------------------------------------
-print("\n" + "-" * 70)
-print("🏗️ BUILDING THE NEURAL NETWORK ARCHITECTURE")
+print(" BUILDING THE NEURAL NETWORK ARCHITECTURE")
 print("-" * 70)
 
 # We're building a feed-forward neural network (also called a multi-layer perceptron)
@@ -203,11 +189,8 @@ print("   Output Layer   : 10 neurons (Softmax activation)")
 print("   ↓")
 print("   Prediction     : Digit 0-9 with probabilities")
 
-# -----------------------------------------------------
-# PART 6: COMPILE THE MODEL
-# -----------------------------------------------------
-print("\n" + "-" * 70)
-print("⚙️ COMPILING THE MODEL")
+
+print(" COMPILING THE MODEL")
 print("-" * 70)
 
 # Compile = configure the learning process
@@ -224,19 +207,15 @@ model.compile(
     metrics=['accuracy']
 )
 
-print("✅ Model compiled successfully!")
+print("   - Model compiled successfully!")
 print("   - Optimizer: Adam (learning rate: 0.001)")
 print("   - Loss function: Categorical Crossentropy")
 print("   - Metrics: Accuracy")
 
-# -----------------------------------------------------
-# PART 7: TRAIN THE MODEL
-# -----------------------------------------------------
-print("\n" + "-" * 70)
-print("🎓 TRAINING THE NEURAL NETWORK")
+print(" TRAINING THE NEURAL NETWORK")
 print("-" * 70)
 
-print("\n⏳ This will take about 30-60 seconds on a CPU...")
+print("\n This will take about 30-60 seconds on a CPU...")
 print("   Each epoch = one complete pass through all 60,000 training images")
 print("   Batch size = how many images the model sees before updating its weights")
 
@@ -276,16 +255,12 @@ history = model.fit(
 )
 
 training_time = time.time() - start_time
-print(f"\n✅ Training completed in {training_time:.2f} seconds!")
-print(f"✅ Final training accuracy: {history.history['accuracy'][-1]:.4f}")
+print(f"\n Training completed in {training_time:.2f} seconds!")
+print(f" Final training accuracy: {history.history['accuracy'][-1]:.4f}")
 print(
-    f"✅ Final validation accuracy: {history.history['val_accuracy'][-1]:.4f}")
+    f" Final validation accuracy: {history.history['val_accuracy'][-1]:.4f}")
 
-# -----------------------------------------------------
-# PART 8: VISUALIZE TRAINING PROGRESS
-# -----------------------------------------------------
-print("\n" + "-" * 70)
-print("📈 VISUALIZING TRAINING PROGRESS")
+print(" VISUALIZING TRAINING PROGRESS")
 print("-" * 70)
 
 fig, axes = plt.subplots(1, 2, figsize=(14, 5))
@@ -321,20 +296,16 @@ axes[1].grid(True, alpha=0.3)
 plt.tight_layout()
 plt.savefig('training_history.png', dpi=150)
 plt.show()
-print("✅ Saved: training_history.png")
+print(" Saved: training_history.png")
 
-# -----------------------------------------------------
-# PART 9: EVALUATE ON TEST DATA
-# -----------------------------------------------------
-print("\n" + "-" * 70)
-print("🧪 EVALUATING ON UNSEEN TEST DATA")
+print(" EVALUATING ON UNSEEN TEST DATA")
 print("-" * 70)
 
 # Evaluate the model on test data (images it has NEVER seen before)
 test_loss, test_accuracy = model.evaluate(
     X_test_flattened, y_test_categorical, verbose=0)
 
-print(f"\n🎯 Test Results:")
+print(f"\n Test Results:")
 print(f"   - Test Loss: {test_loss:.4f}")
 print(f"   - Test Accuracy: {test_accuracy:.4f} ({test_accuracy*100:.2f}%)")
 print(f"   - Misclassification Rate: {(1-test_accuracy)*100:.2f}%")
@@ -349,14 +320,11 @@ comparison = pd.DataFrame({
     'Predicted': y_pred[:20],
     'Correct': y_test[:20] == y_pred[:20]
 })
-print("\n📋 First 20 predictions:")
+print("\n First 20 predictions:")
 print(comparison.to_string(index=False))
 
-# -----------------------------------------------------
-# PART 10: CONFUSION MATRIX
-# -----------------------------------------------------
-print("\n" + "-" * 70)
-print("📊 CONFUSION MATRIX - WHERE DOES THE MODEL GET CONFUSED?")
+
+print("CONFUSION MATRIX - WHERE DOES THE MODEL GET CONFUSED?")
 print("-" * 70)
 
 
@@ -371,28 +339,24 @@ plt.title('Confusion Matrix - MNIST Classification')
 plt.tight_layout()
 plt.savefig('confusion_matrix.png', dpi=150)
 plt.show()
-print("✅ Saved: confusion_matrix.png")
+print(" Saved: confusion_matrix.png")
 
 # Calculate per-digit accuracy
-print("\n📊 Accuracy by Digit:")
+print("\n Accuracy by Digit:")
 for digit in range(10):
     digit_mask = y_test == digit
     digit_accuracy = (y_pred[digit_mask] == digit).mean()
     print(
         f"   Digit {digit}: {digit_accuracy:.4f} ({digit_accuracy*100:.1f}%)")
 
-# -----------------------------------------------------
-# PART 11: VISUALIZE CORRECT AND INCORRECT PREDICTIONS
-# -----------------------------------------------------
-print("\n" + "-" * 70)
-print("🖼️ VISUALIZING CORRECT AND INCORRECT PREDICTIONS")
+print(" VISUALIZING CORRECT AND INCORRECT PREDICTIONS")
 print("-" * 70)
 
 # Find indices of correct and incorrect predictions
 correct_indices = np.where(y_pred == y_test)[0]
 incorrect_indices = np.where(y_pred != y_test)[0]
 
-print(f"\n✅ Correct predictions: {len(correct_indices)}")
+print(f"\n Correct predictions: {len(correct_indices)}")
 print(f"❌ Incorrect predictions: {len(incorrect_indices)}")
 
 # Show some correct predictions
@@ -407,7 +371,7 @@ plt.suptitle('Correct Predictions - Model Got These Right!', fontsize=14)
 plt.tight_layout()
 plt.savefig('correct_predictions.png', dpi=150)
 plt.show()
-print("✅ Saved: correct_predictions.png")
+print(" Saved: correct_predictions.png")
 
 # Show some incorrect predictions
 plt.figure(figsize=(15, 6))
@@ -422,13 +386,10 @@ plt.suptitle(
 plt.tight_layout()
 plt.savefig('incorrect_predictions.png', dpi=150)
 plt.show()
-print("✅ Saved: incorrect_predictions.png")
+print(" Saved: incorrect_predictions.png")
 
-# -----------------------------------------------------
-# PART 12: HYPERPARAMETER TUNING - TRY DIFFERENT ARCHITECTURES
-# -----------------------------------------------------
-print("\n" + "-" * 70)
-print("⚙️ HYPERPARAMETER TUNING - TRYING DIFFERENT ARCHITECTURES")
+
+print(" HYPERPARAMETER TUNING - TRYING DIFFERENT ARCHITECTURES")
 print("-" * 70)
 
 # Let's experiment with different model configurations
@@ -484,12 +445,12 @@ for config in configurations:
         'Val Accuracy': max(tune_history.history['val_accuracy'])
     })
 
-    print(f"      ✅ Test Accuracy: {tune_acc:.4f}")
+    print(f"       Test Accuracy: {tune_acc:.4f}")
 
 # Display tuning results
 tuning_df = pd.DataFrame(tuning_results)
 tuning_df = tuning_df.sort_values('Test Accuracy', ascending=False)
-print("\n📊 Hyperparameter Tuning Results:")
+print("\n Hyperparameter Tuning Results:")
 print(tuning_df.to_string(index=False))
 
 # Plot tuning results
@@ -509,16 +470,12 @@ for bar, acc in zip(bars, tuning_df['Test Accuracy']):
 plt.tight_layout()
 plt.savefig('hyperparameter_tuning.png', dpi=150)
 plt.show()
-print("✅ Saved: hyperparameter_tuning.png")
+print(" Saved: hyperparameter_tuning.png")
 
-# -----------------------------------------------------
-# PART 13: MAKE PREDICTIONS ON CUSTOM IMAGES
-# -----------------------------------------------------
-print("\n" + "-" * 70)
-print("✏️ TESTING WITH CUSTOM DRAWN DIGITS")
+print(" TESTING WITH CUSTOM DRAWN DIGITS")
 print("-" * 70)
 
-print("\n🖌️ Since we don't have custom images right now, let's visualize")
+print("\n Since we don't have custom images right now, let's visualize")
 print("   the model's confidence on some test images instead.")
 
 # Show model confidence for a few test images
@@ -538,13 +495,10 @@ plt.suptitle('Model Predictions with Confidence Scores', fontsize=14)
 plt.tight_layout()
 plt.savefig('confidence_predictions.png', dpi=150)
 plt.show()
-print("✅ Saved: confidence_predictions.png")
+print("  Saved: confidence_predictions.png")
 
-# -----------------------------------------------------
-# PART 14: SUMMARY REPORT
-# -----------------------------------------------------
-print("\n" + "-" * 70)
-print("📋 NEURAL NETWORK SUMMARY REPORT")
+
+print(" NEURAL NETWORK SUMMARY REPORT")
 print("-" * 70)
 
 # Calculate additional metrics
@@ -646,26 +600,22 @@ print(summary)
 with open('neural_network_report.txt', 'w') as f:
     f.write(summary)
 
-print("\n✅ Neural Network Training Complete!")
-print("✅ Report saved to: neural_network_report.txt")
+print("\n Neural Network Training Complete!")
+print(" Report saved to: neural_network_report.txt")
 
-# -----------------------------------------------------
-# PART 15: SAVE THE TRAINED MODEL
-# -----------------------------------------------------
-print("\n" + "-" * 70)
 print("💾 SAVING THE TRAINED MODEL")
 print("-" * 70)
 
 # Save the model so we can use it later without retraining
 model.save('mnist_digit_classifier.keras')
-print("✅ Model saved as: mnist_digit_classifier.keras")
+print("   Model saved as: mnist_digit_classifier.keras")
 print("   You can load it later with:")
 print("   from tensorflow.keras.models import load_model")
 print("   model = load_model('mnist_digit_classifier.keras')")
 
-print("\n" + "=" * 70)
+
 print("🎉 LEVEL 3, TASK 3: NEURAL NETWORKS COMPLETE!")
-print("=" * 70)
+print("_" * 70)
 print("\nYou've successfully built, trained, and evaluated a neural network!")
 print("This same architecture can be adapted for:")
 print("- Image classification (cats vs dogs, objects, faces)")
