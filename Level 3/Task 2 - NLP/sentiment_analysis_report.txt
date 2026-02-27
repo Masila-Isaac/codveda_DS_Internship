@@ -1,0 +1,45 @@
+
+NATURAL LANGUAGE PROCESSING - SENTIMENT ANALYSIS SUMMARY
+========================================================
+
+DATASET:
+--------
+Total samples: 732
+Original sentiments: 279
+Grouped sentiments: 4
+Text length range: 50 - 157 characters
+
+PREPROCESSING:
+-------------
+Removed: URLs, mentions, punctuation, numbers, stopwords
+Applied: Lemmatization
+Vocabulary size: 2304
+
+FEATURE ENGINEERING:
+-------------------
+Method: TF-IDF
+Max features: 5000
+N-grams: (1, 2)
+Vocabulary size: 1171
+
+BEST MODEL:
+----------
+Model: Logistic Regression
+Accuracy: 0.7619
+F1-Score: 0.7642
+
+MODEL RANKINGS:
+--------------
+              Model  Accuracy  F1-Score
+Logistic Regression  0.761905  0.764189
+         Linear SVM  0.734694  0.730885
+      Random Forest  0.653061  0.638811
+        Naive Bayes  0.687075  0.585324
+
+FILES SAVED:
+-----------
+1. sentiment_distribution.png
+2. grouped_sentiment_distribution.png
+3. model_comparison.png
+4. confusion_matrix_best_model.png
+5. sentiment_analysis_report.txt
